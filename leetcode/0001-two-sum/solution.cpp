@@ -1,19 +1,16 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        vector<int> output;
-        for(int i = 0;i<nums.size();i++){
-            for(int j = i+1;j<nums.size();j++){
-                if(nums[i]+nums[j] == target){
-                    output.push_back(i);
-                    output.push_back(j);
-                    return output;
-                }
-                
+        map<int,int> mpp;
+        for(int i = 0; i<nums.size(); i++){
+            int a = nums[i];
+            int more = target - a;
+            if(mpp.find(more) != mpp.end())
+            {
+                return {mpp[more],i};
             }
+            mpp[a] = i;
         }
-        return output;
+        return {-1,-1};
     }
 };
-
-// I have to it by hash map for O(N) complexity
